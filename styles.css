@@ -1,0 +1,586 @@
+:root {
+  --bg: #f7f5f0;
+  --surface: #ffffff;
+  --surface-muted: #f5f3ee;
+  --border: #eae6dd;
+  --text: #222621;
+  --text-muted: #75776f;
+  --sage: #6f8d70;
+  --sage-dark: #5b785c;
+  --sage-soft: #eef3ed;
+  --coral: #c9735d;
+  --coral-soft: #fbeee9;
+  --shadow: 0 2px 10px rgba(34, 38, 33, 0.04);
+  --radius-lg: 20px;
+  --radius-md: 14px;
+  --radius-sm: 10px;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+}
+
+.app {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: calc(20px + env(safe-area-inset-top)) 16px calc(32px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Header */
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 2px 6px;
+}
+
+.app-title {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.app-date {
+  margin: 2px 0 0;
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.streak-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.brand-badge {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: var(--sage-soft);
+  color: var(--sage);
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(111, 141, 112, 0.16);
+}
+
+.brand-badge svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* Cards */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  box-shadow: var(--shadow);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.card-header-wrap {
+  flex-wrap: wrap;
+}
+
+.card-title-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.icon-pill {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.icon-pill svg {
+  width: 19px;
+  height: 19px;
+}
+
+.icon-sage {
+  background: var(--sage-soft);
+  color: var(--sage);
+}
+
+.icon-coral {
+  background: var(--coral-soft);
+  color: var(--coral);
+}
+
+.card-title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.card-subtitle {
+  margin: 1px 0 0;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.card-counter {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--sage);
+  white-space: nowrap;
+}
+
+/* Progression */
+.progress-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.eyebrow {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.motivation-text {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.progress-percent {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--sage);
+  line-height: 1;
+}
+
+.progress-track {
+  margin: 14px 0 10px;
+  height: 10px;
+  background: var(--surface-muted);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--sage);
+  border-radius: 999px;
+  transition: width 0.28s ease;
+}
+
+.progress-summary {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+/* Water */
+.water-drops {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.drop-btn {
+  height: 40px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-muted);
+  color: var(--text-muted);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: all 0.16s ease;
+  padding: 0;
+}
+
+.drop-btn svg {
+  width: 17px;
+  height: 17px;
+}
+
+.drop-btn.filled {
+  background: var(--sage-soft);
+  border-color: rgba(111, 141, 112, 0.45);
+  color: var(--sage-dark);
+}
+
+.drop-btn.filled svg {
+  fill: rgba(111, 141, 112, 0.25);
+}
+
+.water-controls {
+  display: flex;
+  gap: 10px;
+}
+
+/* Buttons */
+.btn {
+  border: none;
+  border-radius: var(--radius-md);
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  min-height: 46px;
+  padding: 0 18px;
+  transition: transform 0.1s ease, background-color 0.16s ease, opacity 0.16s ease;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-primary {
+  background: var(--sage);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background: var(--sage-dark);
+}
+
+.btn-icon {
+  width: 50px;
+  padding: 0;
+  background: var(--surface-muted);
+  color: var(--text);
+  border: 1px solid var(--border);
+  font-size: 1.25rem;
+}
+
+.btn-icon:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-grow {
+  flex: 1;
+}
+
+/* Prayer */
+.prayer-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+
+.prayer-btn {
+  border: 1px solid var(--border);
+  background: var(--surface-muted);
+  border-radius: var(--radius-md);
+  padding: 10px 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  font-family: inherit;
+  color: var(--text);
+  transition: all 0.16s ease;
+}
+
+.prayer-btn.done {
+  background: var(--sage-soft);
+  border-color: rgba(111, 141, 112, 0.48);
+  color: var(--sage-dark);
+}
+
+.check-circle {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1.5px solid #cbc7bd;
+  display: grid;
+  place-items: center;
+  background: var(--surface);
+  transition: all 0.16s ease;
+  flex-shrink: 0;
+}
+
+.check-circle svg {
+  width: 12px;
+  height: 12px;
+  opacity: 0;
+  color: #ffffff;
+  transition: opacity 0.14s ease;
+}
+
+.is-checked .check-circle,
+.prayer-btn.done .check-circle {
+  background: var(--sage);
+  border-color: var(--sage);
+}
+
+.is-checked .check-circle svg,
+.prayer-btn.done .check-circle svg {
+  opacity: 1;
+}
+
+.prayer-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+/* Medicine */
+.segmented {
+  display: inline-flex;
+  background: var(--surface-muted);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 3px;
+  gap: 2px;
+}
+
+.seg-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  min-width: 34px;
+  height: 32px;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.seg-btn.active {
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+.med-doses {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(95px, 1fr));
+  gap: 8px;
+}
+
+.med-btn {
+  border: 1px solid var(--border);
+  background: var(--surface-muted);
+  border-radius: var(--radius-md);
+  min-height: 46px;
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text);
+  transition: all 0.16s ease;
+}
+
+.med-btn.is-checked {
+  background: var(--sage-soft);
+  border-color: rgba(111, 141, 112, 0.48);
+  color: var(--sage-dark);
+}
+
+.med-empty {
+  margin: 0;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  padding: 6px 0;
+}
+
+/* To-Do List */
+.todo-form {
+  display: flex;
+  gap: 8px;
+}
+
+.todo-input {
+  flex: 1;
+  min-width: 0;
+  min-height: 46px;
+  border: 1px solid var(--border);
+  background: var(--surface-muted);
+  border-radius: var(--radius-md);
+  padding: 0 14px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.todo-input:focus {
+  border-color: var(--sage);
+  background: var(--surface);
+}
+
+.todo-input::placeholder {
+  color: #9b9990;
+}
+
+.todo-list {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: var(--surface-muted);
+  border: 1px solid var(--border);
+  transition: all 0.16s ease;
+}
+
+.todo-item.is-checked {
+  background: var(--sage-soft);
+  border-color: rgba(111, 141, 112, 0.35);
+}
+
+.todo-toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  color: var(--text);
+}
+
+.todo-text {
+  font-size: 0.94rem;
+  font-weight: 500;
+  word-break: break-word;
+}
+
+.todo-item.is-checked .todo-text {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+.todo-delete {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  font-size: 1.15rem;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.todo-delete:hover {
+  background: rgba(0, 0, 0, 0.06);
+  color: var(--coral);
+}
+
+.todo-empty {
+  margin: 16px 0 4px;
+  text-align: center;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+}
+
+/* Footer */
+.app-footer {
+  text-align: center;
+  padding: 8px 0 4px;
+}
+
+.reset-link {
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 6px 12px;
+  border-radius: 8px;
+}
+
+.reset-link:hover {
+  color: var(--coral);
+  background: rgba(201, 115, 93, 0.08);
+}
+
+.footer-note {
+  margin: 6px 0 0;
+  font-size: 0.78rem;
+  color: #9a988f;
+}
+
+@media (max-width: 380px) {
+  .prayer-grid {
+    gap: 5px;
+  }
+  .prayer-label {
+    font-size: 0.72rem;
+  }
+  .water-drops {
+    gap: 4px;
+  }
+}
