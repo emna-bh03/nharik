@@ -1,4 +1,4 @@
-const CACHE_NAME = "nharik-cache-v1";
+const CACHE_NAME = "nharik-cache-v3";
 const ASSETS = [
   "./",
   "./index.html",
